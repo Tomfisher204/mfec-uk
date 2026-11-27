@@ -1,0 +1,46 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { createServerClient } from "@supabase/ssr";
+
+/**
+ * Runs only on /admin routes. Refreshes the Supabase session cookie and sends
+ * signed-out visitors to the login page. This is the first of three checks:
+ * every admin page/action also calls requireAdmin(), and the database's Row
+ * Level Security rejects writes from anyone not in the admins table.
+ */
+export async function proxy(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const isLogin = request.nextUrl.pathname === "/admin/login";
+
+  if (!url || !key) {
+    return isLogin ? response : NextResponse.redirect(new URL("/admin/login", request.url));
+  }
+
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll: (toSet) => {
+        toSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        toSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      },
+    },
+  });
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user && !isLogin) {
+    return NextResponse.redirect(new URL("/admin/login", request.url));
+  }
+
+  response.headers.set("Cache-Control", "no-store");
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return response;
+}
+
+export const config = {
+  matcher: ["/admin", "/admin/:path*"],
+};

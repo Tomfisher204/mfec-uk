@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff8ee;
+  --color-sand: #f6e7cf;
+  --color-ink: #1f2547;
+  --color-ink-soft: #4a5072;
+  --color-coral: #e8553e;
+  --color-coral-dark: #c8412c;
+  --color-sun: #f6b93b;
+  --color-teal: #2a8c80;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-coral;
+  }
+}
+
+  @utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  @utility btn-primary { @apply btn bg-coral text-white hover:bg-coral-dark; }
+  @utility btn-secondary { @apply btn border border-ink/15 bg-white text-ink hover:border-ink/40; }
+  @utility btn-danger { @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50; }
+
+  @utility eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-coral; }
+
+  @utility field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  @utility field-input {
+    @apply block w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm placeholder:text-ink-soft/50 focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/20;
+  }
+  @utility field-hint { @apply mt-1 text-xs text-ink-soft; }
+
+/* Decorative music stave behind section headings */
+.stave {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 9px,
+    color-mix(in srgb, var(--color-ink) 8%, transparent) 9px,
+    color-mix(in srgb, var(--color-ink) 8%, transparent) 10px
+  );
+  background-size: 100% 50px;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

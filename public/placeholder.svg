@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder image">
+  <rect width="800" height="600" fill="#F6E7CF"/>
+  <g stroke="#E2C9A2" stroke-width="3">
+    <line x1="0" y1="230" x2="800" y2="230"/><line x1="0" y1="260" x2="800" y2="260"/>
+    <line x1="0" y1="290" x2="800" y2="290"/><line x1="0" y1="320" x2="800" y2="320"/>
+    <line x1="0" y1="350" x2="800" y2="350"/>
+  </g>
+  <g fill="#D9B27C">
+    <ellipse cx="330" cy="335" rx="24" ry="17" transform="rotate(-20 330 335)"/>
+    <rect x="350" y="200" width="6" height="135"/>
+    <ellipse cx="450" cy="305" rx="24" ry="17" transform="rotate(-20 450 305)"/>
+    <rect x="470" y="170" width="6" height="135"/>
+    <path d="M353 200 L476 170 L476 195 L353 225 Z"/>
+  </g>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#B98F58">Image coming soon</text>
+</svg>
